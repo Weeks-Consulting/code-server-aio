@@ -1,4 +1,4 @@
-FROM debian:13-slim@sha256:a72b4433de1cf7d6bae0c4cee74d0547f58601a643b3375f070c51600d63b6b2 AS download-tools
+FROM debian:13-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS download-tools
 
 # Only used to fetch checksum-pinned artifacts; never copied into the runtime.
 RUN apt-get update && \
@@ -7,9 +7,9 @@ RUN apt-get update && \
 
 FROM download-tools AS code-server-download
 # Defaults are synchronized from build/versions.json by just sync-pins.
-ARG CODE_SERVER_VERSION=4.146.0
-ARG CODE_SERVER_SHA256_AMD64=e4825ae7afb441dfa63a4f579c121569de7c7958d2f35c3d18d803c8a3c7018f
-ARG CODE_SERVER_SHA256_ARM64=485d87c3c8df5978a89419d4fed0b3e0604a9b203bd177c7effa47bf21055a97
+ARG CODE_SERVER_VERSION=4.150.0
+ARG CODE_SERVER_SHA256_AMD64=534c93fc2c137fbc1f4a3ae7a883b41dadd60c3741f7b9dc08a4965d41a5adb3
+ARG CODE_SERVER_SHA256_ARM64=cec37d3f1fbc69df31d69bf9a2da7fe77dcf1baff0ccf40cc555812d2c4f7540
 RUN --mount=type=bind,source=build/tools/fetch-pinned.py,target=/tmp/fetch-pinned.py \
     arch=$(dpkg --print-architecture) && \
     case "$arch" in \
@@ -33,7 +33,7 @@ RUN --mount=type=bind,source=build/tools/fetch-pinned.py,target=/tmp/fetch-pinne
     esac && \
     python3 /tmp/fetch-pinned.py envoy "$ENVOY_VERSION" "$arch" "$checksum" /tmp/envoy
 
-FROM debian:13-slim@sha256:a72b4433de1cf7d6bae0c4cee74d0547f58601a643b3375f070c51600d63b6b2 AS runtime
+FROM debian:13-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS runtime
 
 ENV DEBIAN_FRONTEND=noninteractive \
     SHELL=/bin/bash

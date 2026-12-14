@@ -146,9 +146,9 @@ docker exec "$name" /bin/bash -ec '
     done
     test "$(sudo -u cloud-user sudo -n id -u)" = 0
     # Nested Docker must run containers, without host block devices exposed.
-    sudo -u cloud-user docker run --rm debian:13-slim@sha256:a72b4433de1cf7d6bae0c4cee74d0547f58601a643b3375f070c51600d63b6b2 true
+    sudo -u cloud-user docker run --rm debian:13-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 true
     limited=$(sudo -u cloud-user docker run -d --rm --pids-limit 32 \
-        debian:13-slim@sha256:a72b4433de1cf7d6bae0c4cee74d0547f58601a643b3375f070c51600d63b6b2 sleep infinity)
+        debian:13-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 sleep infinity)
     test "$(systemctl show -p TasksMax --value "docker-$limited.scope")" = 32
     sudo -u cloud-user docker rm -f "$limited" >/dev/null
     test ! -e /dev/sda -a ! -e /dev/nvme0n1 -a ! -e /dev/vda
@@ -292,7 +292,7 @@ echo 'PASS: A daemon crash recovered in place and a crash loop restarted the wor
 docker exec "$name" /bin/bash -ec '
     # Keep a workload across the orderly stop and offline recreation below.
     nested=$(sudo -u cloud-user docker run -d --name smoke-nested --network none --restart unless-stopped \
-        debian:13-slim@sha256:a72b4433de1cf7d6bae0c4cee74d0547f58601a643b3375f070c51600d63b6b2 sleep infinity)
+        debian:13-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 sleep infinity)
     test "$(systemctl show -p TasksMax --value "docker-$nested.scope")" = infinity
     touch /home/cloud-user/.ownership-sentinel
     chown 999:999 /home/cloud-user/.ownership-sentinel
