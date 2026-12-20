@@ -1,4 +1,4 @@
-FROM debian:13-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS download-tools
+FROM debian:13-slim@sha256:353279db7fe205451ab3aaf24621c31ce51c344b72fc8a1e9e8003dc03833747 AS download-tools
 
 # Only used to fetch checksum-pinned artifacts; never copied into the runtime.
 RUN apt-get update && \
@@ -7,9 +7,9 @@ RUN apt-get update && \
 
 FROM download-tools AS code-server-download
 # Defaults are synchronized from build/versions.json by just sync-pins.
-ARG CODE_SERVER_VERSION=4.150.0
-ARG CODE_SERVER_SHA256_AMD64=534c93fc2c137fbc1f4a3ae7a883b41dadd60c3741f7b9dc08a4965d41a5adb3
-ARG CODE_SERVER_SHA256_ARM64=cec37d3f1fbc69df31d69bf9a2da7fe77dcf1baff0ccf40cc555812d2c4f7540
+ARG CODE_SERVER_VERSION=4.151.0
+ARG CODE_SERVER_SHA256_AMD64=e1b6f213383e0c5021ee5652a68769b99879fbdcc01cc0eac01a16967143be01
+ARG CODE_SERVER_SHA256_ARM64=a7bfacea27dd6540399102df2f4e82197090e933081212d1187b170a809466f2
 RUN --mount=type=bind,source=build/tools/fetch-pinned.py,target=/tmp/fetch-pinned.py \
     arch=$(dpkg --print-architecture) && \
     case "$arch" in \
@@ -33,7 +33,7 @@ RUN --mount=type=bind,source=build/tools/fetch-pinned.py,target=/tmp/fetch-pinne
     esac && \
     python3 /tmp/fetch-pinned.py envoy "$ENVOY_VERSION" "$arch" "$checksum" /tmp/envoy
 
-FROM debian:13-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS runtime
+FROM debian:13-slim@sha256:353279db7fe205451ab3aaf24621c31ce51c344b72fc8a1e9e8003dc03833747 AS runtime
 
 ENV DEBIAN_FRONTEND=noninteractive \
     SHELL=/bin/bash
@@ -48,6 +48,7 @@ RUN apt-get update && \
         dbus \
         dbus-user-session \
         docker-cli \
+        docker-compose \
         docker.io \
         file \
         git \

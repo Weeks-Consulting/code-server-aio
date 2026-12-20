@@ -37,7 +37,9 @@ connection (normally cloudflared), not an inferred end-user IP. Workspaces
 started without a TTY send Envoy's access records to the journal.
 
 code-server runs as `cloud-user` (UID/GID 10000), with passwordless sudo and Docker
-group access. systemd runs as PID 1 in the workspace's private cgroup v2
+group access. You can run `docker compose` from the workspace terminal.
+The workspace has `SYS_PTRACE` so debuggers can attach to running processes.
+systemd runs as PID 1 in the workspace's private cgroup v2
 namespace. The container uses `SYS_ADMIN`, `NET_ADMIN` and relaxed
 seccomp/AppArmor/system paths for Docker-in-Docker. The entrypoint uses a bind
 remount to make `/sys/fs/cgroup` writable inside the workspace. Startup exits

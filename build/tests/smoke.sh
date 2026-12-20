@@ -40,7 +40,8 @@ trap 'exit 143' TERM
 create_workspace() {
     # Match compose.yaml's isolation, shutdown timeout, and log console.
     docker create -t --name "$name" --cgroupns private --init=false --stop-timeout 180 \
-        --cap-add SYS_ADMIN --cap-add NET_ADMIN --security-opt apparmor=unconfined \
+        --cap-add SYS_ADMIN --cap-add NET_ADMIN --cap-add SYS_PTRACE \
+        --security-opt apparmor=unconfined \
         --security-opt seccomp=unconfined --security-opt systempaths=unconfined \
         -e CF_ACCESS_TEAM_DOMAIN=test.cloudflareaccess.com \
         -e CF_ACCESS_AUD=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa \
@@ -146,9 +147,9 @@ docker exec "$name" /bin/bash -ec '
     done
     test "$(sudo -u cloud-user sudo -n id -u)" = 0
     # Nested Docker must run containers, without host block devices exposed.
-    sudo -u cloud-user docker run --rm debian:13-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 true
+    sudo -u cloud-user docker run --rm debian:13-slim@sha256:353279db7fe205451ab3aaf24621c31ce51c344b72fc8a1e9e8003dc03833747 true
     limited=$(sudo -u cloud-user docker run -d --rm --pids-limit 32 \
-        debian:13-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 sleep infinity)
+        debian:13-slim@sha256:353279db7fe205451ab3aaf24621c31ce51c344b72fc8a1e9e8003dc03833747 sleep infinity)
     test "$(systemctl show -p TasksMax --value "docker-$limited.scope")" = 32
     sudo -u cloud-user docker rm -f "$limited" >/dev/null
     test ! -e /dev/sda -a ! -e /dev/nvme0n1 -a ! -e /dev/vda
@@ -188,6 +189,7 @@ systemctl restart user@10000.service || test -f /home/cloud-user/.smoke-user-fai
 timeout 30 /bin/sh -c 'until test "$(systemctl show -p NRestarts --value user@10000.service)" -gt 0; do sleep 0.2; done'
 SH
 wait_ready
+docker exec --user cloud-user "$name" docker compose version
 test "$(docker inspect -f '{{.RestartCount}}' "$name")" = "$startup_restarts"
 
 brew_shell '/bin/sh -s' < "$script_dir/install-homebrew-fixture.sh"
@@ -292,7 +294,7 @@ echo 'PASS: A daemon crash recovered in place and a crash loop restarted the wor
 docker exec "$name" /bin/bash -ec '
     # Keep a workload across the orderly stop and offline recreation below.
     nested=$(sudo -u cloud-user docker run -d --name smoke-nested --network none --restart unless-stopped \
-        debian:13-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 sleep infinity)
+        debian:13-slim@sha256:353279db7fe205451ab3aaf24621c31ce51c344b72fc8a1e9e8003dc03833747 sleep infinity)
     test "$(systemctl show -p TasksMax --value "docker-$nested.scope")" = infinity
     touch /home/cloud-user/.ownership-sentinel
     chown 999:999 /home/cloud-user/.ownership-sentinel

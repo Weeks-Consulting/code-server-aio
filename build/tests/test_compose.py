@@ -59,6 +59,10 @@ class ComposeTests(unittest.TestCase):
             base = model("compose.backup.yaml")
             services = base["services"]
             app, tunnel = (services[name] for name in ("code-server", "cloudflared"))
+            self.assertIn("SYS_PTRACE", app["cap_add"])
+            self.assertFalse(app.get("privileged"))
+            for sidecar in (tunnel, services["backup"]):
+                self.assertNotIn("SYS_PTRACE", sidecar.get("cap_add", []))
             assert int(tunnel['mem_limit']) == 256 * 1024 * 1024
             assert tunnel['depends_on']['code-server']['condition'] == 'service_healthy'
             for service in services.values():

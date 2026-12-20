@@ -71,7 +71,7 @@ backup_compose up -d --wait --wait-timeout 120 code-server
 app_name=$(backup_compose ps -q code-server)
 backup_compose exec -T code-server sudo -u cloud-user docker run -d --name backup-nested \
     --restart unless-stopped --mount type=bind,src=/home/cloud-user,dst=/workspace \
-    debian:13-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 /bin/sh -ec '
+    debian:13-slim@sha256:353279db7fe205451ab3aaf24621c31ce51c344b72fc8a1e9e8003dc03833747 /bin/sh -ec '
         trap "echo stopped > /workspace/backup-shutdown; exit 0" TERM
         touch /workspace/backup-workload-ready
         while :; do sleep 1; done

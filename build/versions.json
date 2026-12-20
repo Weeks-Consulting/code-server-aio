@@ -1,10 +1,10 @@
 {
   "packages": {
     "code-server": {
-      "version": "4.150.0",
+      "version": "4.151.0",
       "sha256": {
-        "code-server_4.150.0_amd64.deb": "534c93fc2c137fbc1f4a3ae7a883b41dadd60c3741f7b9dc08a4965d41a5adb3",
-        "code-server_4.150.0_arm64.deb": "cec37d3f1fbc69df31d69bf9a2da7fe77dcf1baff0ccf40cc555812d2c4f7540"
+        "code-server_4.151.0_amd64.deb": "e1b6f213383e0c5021ee5652a68769b99879fbdcc01cc0eac01a16967143be01",
+        "code-server_4.151.0_arm64.deb": "a7bfacea27dd6540399102df2f4e82197090e933081212d1187b170a809466f2"
       }
     },
     "envoy": {
@@ -16,9 +16,9 @@
     }
   },
   "images": {
-    "cloudflare/cloudflared:latest": "cfe98613e211b393c5dd7dfd7adc4d302a16d87d7601b5f193edf343cc1e0254",
+    "cloudflare/cloudflared:latest": "1984c699f48667554b8249e4f4953bf3d217ec20a9f6974a3770fb79712087e4",
     "offen/docker-volume-backup:v2": "9b611d0a0f87add85a05ad7e13110f6d64363da8515da7103fc564a77d079c3f",
-    "debian:13-slim": "8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0"
+    "debian:13-slim": "353279db7fe205451ab3aaf24621c31ce51c344b72fc8a1e9e8003dc03833747"
   },
   "actions": {}
 }

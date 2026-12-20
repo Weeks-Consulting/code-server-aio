@@ -45,6 +45,7 @@ Do not change these without discussing it first.
 
 - Nested Docker is a hard requirement. The container does not use `privileged: true`;
   it uses `SYS_ADMIN`, `NET_ADMIN`, and unconfined seccomp/AppArmor/system paths.
+  The workspace also gets `SYS_PTRACE` for debugging.
   Unlike privileged mode, this does not expose host devices.
 - Do not require `/dev/fuse`; some VM hosts do not provide it, preventing deployment.
 - The entrypoint remounts `/sys/fs/cgroup` read-write so nested containers can start.
@@ -211,7 +212,7 @@ Do not change these without discussing it first.
 - `just test`: check plus proxy, smoke, and backup integration tests.
 - `just run`: build and run the checkout's development project, attached to logs.
 - `just test-smoke`: full-container startup test; needs a Docker host that allows
-  `SYS_ADMIN` and unconfined seccomp/AppArmor/system paths.
+  `SYS_ADMIN`, `NET_ADMIN`, `SYS_PTRACE`, and unconfined seccomp/AppArmor/system paths.
 
 ## Conventions
 

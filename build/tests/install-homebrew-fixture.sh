@@ -3,8 +3,8 @@
 set -eu
 
 prefix=/home/linuxbrew/.linuxbrew
-brew_tag=7.0.13
-brew_commit=bc63375ac3a4d6debb1ceb441ae6e22854f0909a
+brew_tag=7.0.21
+brew_commit=013bf00d550d9645bbbb3bc62071157d5069ec9f
 sudo -n install -d -o cloud-user -g cloud-user "$prefix"
 mkdir -p "$prefix/bin" "$prefix/Homebrew"
 git -C "$prefix/Homebrew" init --quiet

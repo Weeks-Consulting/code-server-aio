@@ -131,7 +131,7 @@ GitHub-hosted runs keep. Neither uploads BuildKit build-record artifacts.
 The wrapper disables act's automatic `.env` loading so deployment settings do not
 override the workflow's test configuration.
 
-The smoke test needs a cgroup v2 Docker host that allows `SYS_ADMIN` and
+The smoke test needs a cgroup v2 Docker host that allows `SYS_ADMIN`, `NET_ADMIN`, `SYS_PTRACE`, and
 unconfined seccomp/AppArmor/system paths. It installs a pinned Homebrew revision
 and a repository-defined test formula in a disposable workspace to verify
 starting, persisting, and disabling a user service.

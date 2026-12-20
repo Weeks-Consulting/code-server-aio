@@ -79,6 +79,6 @@ act pull_request \
     --env "TMPDIR=$test_tmp" \
     --env "TEST_TMPDIR=$test_tmp" \
     --env "TEST_HOME_STORAGE=$home_storage" \
-    -P "ubuntu-26.04=catthehacker/ubuntu:act-24.04@sha256:da2c57d26339dace39c0ffafc4e9bab1d4226b8d5340c36915c883e2050044a3" \
-    -P "ubuntu-26.04-arm=catthehacker/ubuntu:act-24.04@sha256:da2c57d26339dace39c0ffafc4e9bab1d4226b8d5340c36915c883e2050044a3" \
+    -P "ubuntu-26.04=catthehacker/ubuntu:act-26.04@sha256:a885eaefeb10d9db35910b6932bdb3d9d03137956d24460974df78d753a9c5f8" \
+    -P "ubuntu-26.04-arm=catthehacker/ubuntu:act-26.04@sha256:a885eaefeb10d9db35910b6932bdb3d9d03137956d24460974df78d753a9c5f8" \
     "$@"
